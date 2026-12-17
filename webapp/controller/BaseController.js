@@ -495,6 +495,17 @@ sap.ui.define([
 
                 var oData = this.getModel("viewModel").getProperty("/PreClearData");
 
+                // Previous transaction date is mandatory for Purchase, Sell and Allotment
+                if (
+                    oData &&
+                    ["Purchase", "Sell", "Allotment"].indexOf(oData.NaturePrevTxn) !== -1
+                ) {
+                    aControls.push({
+                        id: "idPreviousApprovalDate1",
+                        label: oBundle.getText("previousApproval")
+                    });
+                }
+
                 // Make Relative Name mandatory only when RELATIVE is selected
                 if (oData && oData.WhetherProposed === "RELATIVE") {
                     aControls.push({
@@ -639,6 +650,21 @@ sap.ui.define([
                     oSrc.setValueState(ValueState.None);
                     oSrc.setValueStateText(null);
                 }
+            },
+            onNaturePrevTxnChange: function (oEvent) {
+                // Kexisting ComboBox change behavior
+                this.onComboBoxChangeFlt(oEvent);
+
+                var oVM = this.getModel("viewModel");
+                var sSelectedKey = oEvent.getSource().getSelectedKey();
+
+                var bIsNotApplicable = sSelectedKey === "NotApplic";
+                var bIsMandatory = !bIsNotApplicable;
+
+                oVM.setProperty("/isPreviousTxnDateMandatory", bIsMandatory);
+
+                oVM.setProperty("/previousTxnDateValueState", ValueState.None);
+                oVM.setProperty("/previousTxnDateValueStateText", "");
             },
             onWhetherProposedChange: function (oEvent) {
 

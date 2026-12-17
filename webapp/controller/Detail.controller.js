@@ -275,15 +275,12 @@ sap.ui.define([
 
             var oModel = this.getModel("viewModel");
             var oData = Object.assign({}, oModel.getProperty("/PreClearData"));
-            var oMobileInput = this.byId("idTelephone");
-            var oEmailInput = this.byId("idEmail");
+          
 
+            var oEmp = oModel.getProperty("/EmpDetails") || {};
+            oData.Email = oEmp.EMAIL || "";
+            oData.Mobile = oEmp.MOBILE || "";
 
-            // if (oData.Telephone && oData.Telephone.toString().length !== 10) {
-            //     oMobileInput.setValueState("Error");
-            //     oMobileInput.setValueStateText(oBundle.getText("invalidMobile"));
-            //     return;
-            // }
 
             var aData = oModel.getProperty("/partyDetails") || [];
             // console.log("aData", aData);

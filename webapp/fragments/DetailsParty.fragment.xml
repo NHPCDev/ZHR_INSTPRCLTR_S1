@@ -44,15 +44,6 @@
                         visible="{= ${viewModel>/editable} &amp;&amp; ${viewModel>/showAddButton} }"
                     />
 
-                    <!-- <Button
-                        id="idTransactionButtonDelete"
-                        text="{i18n>delete}"
-                        icon="sap-icon://delete"
-                        type="Reject"
-                        press="onDeleteTransaction"
-                        visible="{viewModel>/editable}"
-                    /> -->
-
                     <Button
                         id="idTransactionButtonEdit"
                         text="{i18n>edit}"
@@ -85,7 +76,23 @@
                         /> -->
                     </t:template>
                 </t:Column>
-
+                <!-- nature of securities -->
+                <t:Column
+                    id="idTransactionColumnNatureOfSecurities"
+                    width="18rem"
+                >
+                    <Label
+                        id="idTransactionLabelNatureOfSecurities"
+                        wrapping="true"
+                        text="{i18n>natureOfSecurities}"
+                    />
+                    <t:template>
+                        <Text
+                            id="idTransactionTextNatureOfSecurities"
+                            text="{viewModel>Natureofsecurity}"
+                        />
+                    </t:template>
+                </t:Column>
                 <t:Column
                     id="idTransactionColumnNoOfSecurities"
                     width="18rem"
@@ -99,6 +106,41 @@
                         <Text
                             id="idTransactionTextNoOfSecurities"
                             text="{viewModel>NoOfSecurities}"
+                        />
+                    </t:template>
+                </t:Column>
+
+                <!-- EMail -->
+                <t:Column
+                    id="idTransactionColumnemail"
+                    width="14rem"
+                >
+                    <Label
+                        id="idTransactionLabelemail"
+                        wrapping="true"
+                        text="{i18n>Email}"
+                    />
+                    <t:template>
+                        <Text
+                            id="idTransactionTextemail"
+                            text="{viewModel>Email}"
+                        />
+                    </t:template>
+                </t:Column>
+                <!-- EMail -->
+                <t:Column
+                    id="idTransactionColumneMobile"
+                    width="14rem"
+                >
+                    <Label
+                        id="idTransactionLabeleMobile"
+                        wrapping="true"
+                        text="{i18n>mobile}"
+                    />
+                    <t:template>
+                        <Text
+                            id="idTransactionTexteMobile"
+                            text="{viewModel>Mobile}"
                         />
                     </t:template>
                 </t:Column>
@@ -207,26 +249,25 @@
                     </t:template>
                 </t:Column>
 
-                <!-- <t:Column
-                    id="idTransactionColumnDateOfPurchase"
-                    width="14rem"
+
+                <!-- Nature of Previous Transaction -->
+                <t:Column
+                    id="idTransactionColumnnatureOfPreviousTransaction"
+                    width="20rem"
                 >
                     <Label
-                        id="idTransactionLabelDateOfPurchase"
+                        id="idTransactionLabelnatureOfPreviousTransaction"
                         wrapping="true"
-                        text="{i18n>dateOfPurchase}"
+                        text="{i18n>natureOfPreviousTransaction}"
                     />
                     <t:template>
                         <Text
-                            id="idTransactionTextDateOfPurchase"
-                            text="{
-                                path:'viewModel>DateOfPurchase',
-                                formatter:'.formatter.formatDate'
-                            }"
+                            id="idTransactionTextnatureOfPreviousTransaction"
+                            text="{viewModel>NaturePrevTxn}"
                         />
+                        
                     </t:template>
-                </t:Column> -->
-
+                </t:Column>
                 <t:Column
                     id="idTransactionColumnPreviousApproval"
                     width="20rem"
@@ -244,7 +285,6 @@
                                 formatter:'.formatter.formatDate'
                             }"
                         />
-                        <!-- <Text id="idTransactionTextPreviousApproval" text="{viewModel>PreviousApproval}" /> -->
                     </t:template>
                 </t:Column>
 

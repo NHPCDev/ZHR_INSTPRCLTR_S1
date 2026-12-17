@@ -487,8 +487,6 @@ sap.ui.define([
                 encodeURIComponent(sPernr) +
                 "',Form='3')/$value";
 
-            // console.log("pdfUrl:", sUrl);
-
             this._pdfViewer.setSource(sUrl);
             this._pdfViewer.setTitle(this.getText("attachmentTitle"));
             this._pdfViewer.open();
